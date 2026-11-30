@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Карта коней</title>
+<title>Horse on a map</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root { --accent:#b5562f; --ink:#1f1f1f; --muted:#6b6b6b; --line:#e6e1dc; --bg:#faf8f6; }
@@ -23,6 +23,7 @@
   .num { flex:none; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:11px; font-weight:700;
          display:inline-flex; align-items:center; justify-content:center; }
   .missing .num { background:#bbb; }
+  .pin.approx { background:#c98f6f; border-style:dashed; }
   .pin { background:var(--accent); color:#fff; border:2px solid #fff; border-radius:14px; box-shadow:0 1px 4px rgba(0,0,0,.35);
          font:700 11px/1 system-ui,sans-serif; padding:5px 7px; white-space:nowrap; transform:translate(-50%,-50%); display:inline-block; }
   .empty { padding:40px 20px; text-align:center; color:var(--muted); }
@@ -30,7 +31,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header id="title">Карта коней</header>
+  <header id="title">Horse on a map</header>
   <div id="map"></div>
   <ol id="list"></ol>
 </div>
@@ -38,21 +39,35 @@
 <script>
 /*
   URL format (built by Make):
-    ?t=<title>&h=<id or Notion URL>~<lat>~<lng>~<city>~<country>~<address>|...
+    ?t=<title>&h=<id or Notion URL>~<lat>~<lng>~<city>~<country>|...
   - With lat/lng the pin is placed directly.
-  - Without lat/lng the city (or, if empty, the address) is looked up on the fly (Photon / OpenStreetMap).
-  - Without city and address, the horse is only listed, greyed out.
-  - If the first field is a Notion page URL, the horse ID is taken from it and the list links to the card.
+  - Without lat/lng the city is looked up on the fly (Photon / OpenStreetMap).
+  - Without a city, the pin goes to the centre of the country (dashed pin).
+  - Without city and country, the horse is only listed, greyed out.
+  - Any 6th field (full address) is ignored on purpose: addresses are confidential.
+  - If the first field is a Notion page URL, only the horse ID is taken from it (no link is shown).
 */
 (function () {
   var q = new URLSearchParams(location.search);
-  var title = q.get('t') || 'Карта коней';
+  var title = q.get('t') || 'Horse on a map';
   var raw = q.get('h') || '';
 
   var CC = { 'голандія':'nl','голландія':'nl','нідерланди':'nl','netherlands':'nl','німеччина':'de','germany':'de',
     'бельгія':'be','belgium':'be','данія':'dk','denmark':'dk','франція':'fr','france':'fr','польща':'pl','poland':'pl',
     'австрія':'at','austria':'at','швейцарія':'ch','switzerland':'ch','чехія':'cz','іспанія':'es','spain':'es',
-    'португалія':'pt','італія':'it','italy':'it','швеція':'se','sweden':'se','велика британія':'gb','україна':'ua' };
+    'португалія':'pt','італія':'it','italy':'it','швеція':'se','sweden':'se','велика британія':'gb','україна':'ua',
+    'czechia':'cz','czech republic':'cz','portugal':'pt','united kingdom':'gb','uk':'gb','англія':'gb','england':'gb',
+    'ірландія':'ie','ireland':'ie','люксембург':'lu','luxembourg':'lu','норвегія':'no','norway':'no','фінляндія':'fi',
+    'finland':'fi','угорщина':'hu','hungary':'hu','словаччина':'sk','slovakia':'sk','литва':'lt','lithuania':'lt',
+    'латвія':'lv','latvia':'lv','естонія':'ee','estonia':'ee','ukraine':'ua','сша':'us','usa':'us','united states':'us' };
+  // Approximate centre of each country, used when the city is not filled in yet.
+  var CENTER = { nl:[52.2,5.5,'Netherlands'], de:[51.1,10.4,'Germany'], be:[50.6,4.6,'Belgium'], dk:[56.0,9.5,'Denmark'],
+    fr:[46.6,2.4,'France'], pl:[52.1,19.4,'Poland'], at:[47.6,14.1,'Austria'], ch:[46.8,8.2,'Switzerland'],
+    cz:[49.8,15.5,'Czechia'], es:[40.2,-3.6,'Spain'], pt:[39.6,-8.0,'Portugal'], it:[42.8,12.6,'Italy'],
+    se:[62.0,15.0,'Sweden'], gb:[53.0,-1.5,'United Kingdom'], ua:[49.0,31.3,'Ukraine'], ie:[53.2,-8.0,'Ireland'],
+    lu:[49.8,6.1,'Luxembourg'], no:[61.0,9.0,'Norway'], fi:[63.0,26.0,'Finland'], hu:[47.2,19.4,'Hungary'],
+    sk:[48.7,19.7,'Slovakia'], lt:[55.3,23.9,'Lithuania'], lv:[56.9,24.6,'Latvia'], ee:[58.6,25.0,'Estonia'],
+    us:[39.8,-98.6,'United States'] };
 
   var horses = raw.split('|').filter(Boolean).map(function (part, i) {
     var f = part.split('~');
@@ -64,9 +79,11 @@
       var m = first.match(/\/(?:p\/)?(\d{3,6})-[0-9a-f]{32}/i) || first.match(/\/(\d{3,6})-/);
       id = m ? m[1] : '';
     }
-    var city = (f[3] || '').trim() || (f[5] || '').trim();
-    return { n: i + 1, id: id, url: url, city: city, country: country,
-             cc: CC[country.toLowerCase()] || '', lat: lat, lng: lng, ok: isFinite(lat) && isFinite(lng) };
+    var city = clean(f[3]);
+    var cc = CC[country.toLowerCase()] || '';
+    return { n: i + 1, id: id, city: city, country: country, cc: cc,
+             countryName: cc && CENTER[cc] ? CENTER[cc][2] : (clean(country) || ''),
+             lat: lat, lng: lng, ok: isFinite(lat) && isFinite(lng), approx: false };
   });
 
   var map = L.map('map', { scrollWheelZoom: false });
@@ -75,8 +92,23 @@
   }).addTo(map);
   map.setView([51.5, 7.5], 5); // NL / DE / BE until pins are ready
 
-  setTitle('пошук міст…');
-  geocodeMissing().then(render, render);
+  setTitle('locating…');
+  geocodeMissing().then(countryFallback).then(render, render);
+
+  function clean(v) { v = (v || '').trim(); return /^(n\/a|—|-)$/i.test(v) ? '' : v; }
+
+  // Horses without a city (or whose city was not found) go to the centre of their country.
+  function countryFallback() {
+    var todo = horses.filter(function (h) { return !h.ok && h.countryName; });
+    return Promise.all(todo.map(function (h) {
+      var c = h.cc && CENTER[h.cc];
+      if (c) { h.lat = c[0]; h.lng = c[1]; h.ok = true; h.approx = true; return null; }
+      var key = 'country|' + h.countryName.toLowerCase();
+      var cached = cacheGet(key);
+      var p = cached ? Promise.resolve(cached) : lookup(h.countryName, '', 'place:country').then(function (r) { if (r) cacheSet(key, r); return r; });
+      return p.then(function (r) { if (r) { h.lat = r[0]; h.lng = r[1]; h.ok = true; h.approx = true; } }, function () {});
+    }));
+  }
 
   function setTitle(note) {
     document.getElementById('title').innerHTML = escapeHtml(title) + '<small>' + note + '</small>';
@@ -100,8 +132,8 @@
     }));
   }
 
-  function lookup(city, cc) {
-    var url = 'https://photon.komoot.io/api/?limit=5&lang=en&q=' + encodeURIComponent(city);
+  function lookup(city, cc, tag) {
+    var url = 'https://photon.komoot.io/api/?limit=5&lang=en&q=' + encodeURIComponent(city) + (tag ? '&osm_tag=' + tag : '');
     return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
       var feats = (j.features || []).filter(function (f) {
         return !cc || (f.properties.countrycode || '').toLowerCase() === cc;
@@ -113,7 +145,7 @@
 
   function render() {
     var placed = horses.filter(function (h) { return h.ok; });
-    setTitle(placed.length + ' з ' + horses.length + ' на карті');
+    setTitle(placed.length + ' of ' + horses.length + ' on the map');
 
     // Horses in the same place share one pin, e.g. "3, 7".
     var groups = {};
@@ -126,9 +158,9 @@
     Object.keys(groups).forEach(function (key) {
       var g = groups[key];
       var label = g.map(function (h) { return h.n; }).join(', ');
-      var icon = L.divIcon({ className: '', html: '<span class="pin">' + label + '</span>', iconSize: null });
+      var icon = L.divIcon({ className: '', html: '<span class="pin' + (g[0].approx ? ' approx' : '') + '">' + label + '</span>', iconSize: null });
       var popup = g.map(function (h) {
-        return '<b>' + h.n + '. ' + idLink(h) + '</b>' + (h.city ? ' — ' + escapeHtml(h.city) : '');
+        return '<b>' + h.n + '. ' + idLink(h) + '</b> — ' + placeText(h);
       }).join('<br>');
       var m = L.marker([g[0].lat, g[0].lng], { icon: icon }).addTo(map).bindPopup(popup);
       g.forEach(function (h) { markerByN[h.n] = m; });
@@ -137,14 +169,14 @@
     if (placed.length) {
       map.fitBounds(L.latLngBounds(placed.map(function (h) { return [h.lat, h.lng]; })), { padding: [40, 40], maxZoom: 10 });
     } else if (!horses.length) {
-      document.getElementById('map').insertAdjacentHTML('afterend', '<div class="empty">У посиланні немає коней.</div>');
+      document.getElementById('map').insertAdjacentHTML('afterend', '<div class="empty">No horses in this link.</div>');
     }
 
     var list = document.getElementById('list');
     horses.forEach(function (h) {
       var li = document.createElement('li');
       if (!h.ok) li.className = 'missing';
-      var place = h.ok ? escapeHtml(h.city) : (h.city ? escapeHtml(h.city) + ' (не знайдено)' : 'немає адреси');
+      var place = h.ok ? placeText(h) : 'location not specified';
       li.innerHTML = '<span class="num">' + h.n + '</span><span class="id">' + idLink(h) + '</span>' +
         '<span class="city">' + place + '</span>';
       if (h.ok) li.onclick = function () {
@@ -156,9 +188,11 @@
     if (!horses.length) list.style.display = 'none';
   }
 
-  function idLink(h) {
-    var label = 'ID ' + escapeHtml(h.id || '?');
-    return h.url ? '<a href="' + escapeHtml(h.url) + '" target="_blank" rel="noopener">' + label + '</a>' : label;
+  function idLink(h) { return 'ID ' + escapeHtml(h.id || '?'); }
+
+  function placeText(h) {
+    if (h.approx) return escapeHtml(h.countryName) + ' (city not specified)';
+    return escapeHtml([h.city, h.countryName].filter(Boolean).join(', '));
   }
 
   function escapeHtml(s) {
