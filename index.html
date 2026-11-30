@@ -86,7 +86,14 @@
              lat: lat, lng: lng, ok: isFinite(lat) && isFinite(lng), approx: false };
   });
 
-  var map = L.map('map', { scrollWheelZoom: false });
+  // Full screen: the mouse wheel zooms right away.
+  // Inside Notion: the wheel zooms after a click on the map, so scrolling the page is not hijacked.
+  var embedded = window.self !== window.top;
+  var map = L.map('map', { scrollWheelZoom: !embedded });
+  if (embedded) {
+    map.on('click focus', function () { map.scrollWheelZoom.enable(); });
+    map.getContainer().addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
+  }
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18, attribution: '&copy; OpenStreetMap'
   }).addTo(map);
