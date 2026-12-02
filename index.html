@@ -27,6 +27,11 @@
   .pin { background:var(--accent); color:#fff; border:2px solid #fff; border-radius:14px; box-shadow:0 1px 4px rgba(0,0,0,.35);
          font:700 11px/1 system-ui,sans-serif; padding:5px 7px; white-space:nowrap; transform:translate(-50%,-50%); display:inline-block; }
   .empty { padding:40px 20px; text-align:center; color:var(--muted); }
+  .cards { display:flex; flex-direction:column; gap:12px; max-height:320px; overflow:auto; }
+  .card { display:flex; flex-direction:column; gap:3px; font-size:13px; line-height:1.35; }
+  .card + .card { border-top:1px solid var(--line); padding-top:10px; }
+  .card .photo { width:100%; max-width:220px; height:140px; object-fit:cover; border-radius:6px; margin-bottom:4px; background:#eee; }
+  .card .cid { font-weight:700; }
 </style>
 </head>
 <body>
@@ -39,7 +44,8 @@
 <script>
 /*
   URL format (built by Make):
-    ?t=<title>&h=<id or Notion URL>~<lat>~<lng>~<city>~<country>|...
+    ?t=<title>&h=<id or Notion URL>~<lat>~<lng>~<city>~<country>~~<sex>~<age>~<photo URL>|...
+    (field 6 is left empty: it used to hold the full address, which is confidential and ignored)
   - With lat/lng the pin is placed directly.
   - Without lat/lng the city is looked up on the fly (Photon / OpenStreetMap).
   - Without a city, the pin goes to the centre of the country (dashed pin).
@@ -82,6 +88,7 @@
     var city = clean(f[3]);
     var cc = CC[country.toLowerCase()] || '';
     return { n: i + 1, id: id, city: city, country: country, cc: cc,
+             sex: clean(f[6]), age: clean(f[7]), photo: /^https?:\/\//.test((f[8] || '').trim()) ? f[8].trim() : '',
              countryName: cc && CENTER[cc] ? CENTER[cc][2] : (clean(country) || ''),
              lat: lat, lng: lng, ok: isFinite(lat) && isFinite(lng), approx: false };
   });
@@ -166,10 +173,8 @@
       var g = groups[key];
       var label = g.map(function (h) { return h.n; }).join(', ');
       var icon = L.divIcon({ className: '', html: '<span class="pin' + (g[0].approx ? ' approx' : '') + '">' + label + '</span>', iconSize: null });
-      var popup = g.map(function (h) {
-        return '<b>' + h.n + '. ' + idLink(h) + '</b> — ' + placeText(h);
-      }).join('<br>');
-      var m = L.marker([g[0].lat, g[0].lng], { icon: icon }).addTo(map).bindPopup(popup);
+      var popup = '<div class="cards">' + g.map(card).join('') + '</div>';
+      var m = L.marker([g[0].lat, g[0].lng], { icon: icon }).addTo(map).bindPopup(popup, { maxWidth: 260, minWidth: 180 });
       g.forEach(function (h) { markerByN[h.n] = m; });
     });
 
@@ -197,9 +202,21 @@
 
   function idLink(h) { return 'ID ' + escapeHtml(h.id || '?'); }
 
+  // One horse in the popup, top to bottom: photo, ID, country/city, sex, age.
+  function card(h) {
+    var rows = [];
+    if (h.photo) rows.push('<img class="photo" src="' + escapeHtml(h.photo) + '" alt="" loading="lazy" onerror="this.remove()">');
+    rows.push('<div class="cid">' + h.n + '. ' + idLink(h) + '</div>');
+    rows.push('<div>' + placeText(h) + '</div>');
+    rows.push('<div><b>Sex:</b> ' + escapeHtml(h.sex || 'n/a') + '</div>');
+    rows.push('<div><b>Age:</b> ' + escapeHtml(h.age || 'n/a') + '</div>');
+    return '<div class="card">' + rows.join('') + '</div>';
+  }
+
+
   function placeText(h) {
     if (h.approx) return escapeHtml(h.countryName) + ' (city not specified)';
-    return escapeHtml([h.city, h.countryName].filter(Boolean).join(', '));
+    return escapeHtml([h.countryName, h.city].filter(Boolean).join(', '));
   }
 
   function escapeHtml(s) {
