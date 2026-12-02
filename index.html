@@ -44,7 +44,7 @@
 <script>
 /*
   URL format (built by Make):
-    ?t=<title>&h=<id or Notion URL>~<lat>~<lng>~<city>~<country>~~<sex>~<age>~<photo URL>|...
+    ?t=<title>&h=<id or Notion URL>~<lat>~<lng>~<city>~<country>~~<sex>~<age>~<photo URL or Cloudinary public ID>|...
     (field 6 is left empty: it used to hold the full address, which is confidential and ignored)
   - With lat/lng the pin is placed directly.
   - Without lat/lng the city is looked up on the fly (Photon / OpenStreetMap).
@@ -88,7 +88,7 @@
     var city = clean(f[3]);
     var cc = CC[country.toLowerCase()] || '';
     return { n: i + 1, id: id, city: city, country: country, cc: cc,
-             sex: clean(f[6]), age: clean(f[7]), photo: /^https?:\/\//.test((f[8] || '').trim()) ? f[8].trim() : '',
+             sex: clean(f[6]), age: clean(f[7]), photo: photoUrl(f[8]),
              countryName: cc && CENTER[cc] ? CENTER[cc][2] : (clean(country) || ''),
              lat: lat, lng: lng, ok: isFinite(lat) && isFinite(lng), approx: false };
   });
@@ -108,6 +108,14 @@
 
   setTitle('locating…');
   geocodeMissing().then(countryFallback).then(render, render);
+
+  // Field 9 is either a full image URL or just a Cloudinary public ID (keeps the link short).
+  function photoUrl(v) {
+    v = (v || '').trim();
+    if (/^https?:\/\//.test(v)) return v;
+    if (/^[\w\-\/]+$/.test(v)) return 'https://res.cloudinary.com/datkak4dp/image/upload/' + v;
+    return '';
+  }
 
   function clean(v) { v = (v || '').trim(); return /^(n\/a|—|-)$/i.test(v) ? '' : v; }
 
