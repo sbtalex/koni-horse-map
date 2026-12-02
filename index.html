@@ -202,10 +202,16 @@
 
   function idLink(h) { return 'ID ' + escapeHtml(h.id || '?'); }
 
+  // Cloudinary photos are resized on the fly so the popup loads fast.
+  function thumb(url) {
+    return url.replace(/^http:/, 'https:')
+      .replace(/(res\.cloudinary\.com\/[^\/]+\/image\/upload\/)(?!c_)/, '$1c_fill,w_440,h_280,q_auto,f_auto/');
+  }
+
   // One horse in the popup, top to bottom: photo, ID, country/city, sex, age.
   function card(h) {
     var rows = [];
-    if (h.photo) rows.push('<img class="photo" src="' + escapeHtml(h.photo) + '" alt="" loading="lazy" onerror="this.remove()">');
+    if (h.photo) rows.push('<img class="photo" src="' + escapeHtml(thumb(h.photo)) + '" alt="" loading="lazy" onerror="this.remove()">');
     rows.push('<div class="cid">' + h.n + '. ' + idLink(h) + '</div>');
     rows.push('<div>' + placeText(h) + '</div>');
     rows.push('<div><b>Sex:</b> ' + escapeHtml(h.sex || 'n/a') + '</div>');
