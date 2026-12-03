@@ -222,8 +222,8 @@
     if (h.photo) rows.push('<img class="photo" src="' + escapeHtml(thumb(h.photo)) + '" alt="" loading="lazy" onerror="this.remove()">');
     rows.push('<div class="cid">' + h.n + '. ' + idLink(h) + '</div>');
     rows.push('<div>' + placeText(h) + '</div>');
-    rows.push('<div><b>Sex:</b> ' + escapeHtml(h.sex || 'n/a') + '</div>');
-    rows.push('<div><b>Age:</b> ' + escapeHtml(h.age || 'n/a') + '</div>');
+    if (h.sex) rows.push('<div>' + escapeHtml(h.sex) + '</div>');
+    if (h.age) rows.push('<div>' + escapeHtml(h.age) + '</div>');
     return '<div class="card">' + rows.join('') + '</div>';
   }
 
