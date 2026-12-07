@@ -58,6 +58,7 @@
     <h1>Horses on the map <small id="count"></small></h1>
     <span class="badge" id="teamBadge" hidden>Team</span>
     <form id="search">
+      <select id="status" aria-label="Status"></select>
       <input id="city" placeholder="City, e.g. Utrecht" autocomplete="off">
       <select id="radius" aria-label="Radius">
         <option value="25">25 km</option><option value="50" selected>50 km</option>
@@ -90,7 +91,7 @@
   var cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 45 });
   map.addLayer(cluster);
 
-  var horses = [], groups = [], circle = null, centerMarker = null;
+  var all = [], horses = [], groups = [], circle = null, centerMarker = null, lastSearch = null, updatedAt = '';
 
   if (TEAM) unlock().then(load); else load();
 
@@ -122,12 +123,35 @@
 
   function load() {
     fetch('horses.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      horses = (d.horses || []).filter(function (h) { return h.lat != null; });
-      var missing = (d.horses || []).length - horses.length;
-      document.getElementById('count').textContent = horses.length + ' horses' + (missing ? ' · ' + missing + ' without location' : '');
-      draw();
-      showAll(d.updated);
+      all = d.horses || [];
+      updatedAt = d.updated;
+      fillStatuses();
+      applyFilter();
     }).catch(function () { setNote('Could not load the horses. Please refresh the page.'); });
+  }
+
+  // Status filter: "On sale" by default, or any other status, or all.
+  function fillStatuses() {
+    var counts = {};
+    all.forEach(function (h) { var s = h.status || 'No status'; counts[s] = (counts[s] || 0) + 1; });
+    var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var sel = document.getElementById('status');
+    sel.innerHTML = '<option value="">All statuses (' + all.length + ')</option>' + names.map(function (n) {
+      return '<option value="' + esc(n) + '">' + esc(n) + ' (' + counts[n] + ')</option>';
+    }).join('');
+    if (counts['On sale']) sel.value = 'On sale';
+    sel.onchange = applyFilter;
+  }
+
+  function applyFilter() {
+    var st = document.getElementById('status').value;
+    var list = all.filter(function (h) { return !st || (h.status || 'No status') === st; });
+    horses = list.filter(function (h) { return h.lat != null; });
+    var missing = list.length - horses.length;
+    document.getElementById('count').textContent = horses.length + ' on the map' + (missing ? ' · ' + missing + ' without location' : '');
+    cluster.clearLayers();
+    draw();
+    if (lastSearch) runSearch(lastSearch.q, lastSearch.km); else showAll();
   }
 
   // One pin per place; a pin shows how many horses are there.
@@ -143,7 +167,7 @@
       return { horses: g, marker: m };
     });
     cluster.addLayers(groups.map(function (g) { return g.marker; }));
-    if (groups.length) map.fitBounds(cluster.getBounds(), { padding: [30, 30], maxZoom: 9 });
+    if (groups.length && !lastSearch) map.fitBounds(cluster.getBounds(), { padding: [30, 30], maxZoom: 9 });
   }
 
   function card(h) {
@@ -167,10 +191,11 @@
     return u.replace(/^http:/, 'https:').replace(/(res\.cloudinary\.com\/[^\/]+\/image\/upload\/)(?!c_)/, '$1c_fill,w_440,h_280,q_auto,f_auto/');
   }
 
-  function showAll(updated) {
+  function showAll() {
+    lastSearch = null;
     if (circle) { map.removeLayer(circle); circle = null; }
     if (centerMarker) { map.removeLayer(centerMarker); centerMarker = null; }
-    setNote('All horses. Type a city and pick a radius to find horses nearby.' + (updated ? ' Updated ' + new Date(updated).toLocaleDateString('en-GB') + '.' : ''));
+    setNote('Type a city and pick a radius to find horses nearby.' + (updatedAt ? ' Data updated ' + new Date(updatedAt).toLocaleDateString('en-GB') + '.' : ''));
     renderList(horses.slice());
   }
 
@@ -197,6 +222,11 @@
     var q = document.getElementById('city').value.trim();
     var km = Number(document.getElementById('radius').value);
     if (!q) return showAll();
+    runSearch(q, km);
+  };
+
+  function runSearch(q, km) {
+    lastSearch = { q: q, km: km };
     setNote('Searching “' + q + '”…');
     fetch('https://photon.komoot.io/api/?limit=1&lang=en&lat=51&lon=8&q=' + encodeURIComponent(q))
       .then(function (r) { return r.json(); })
@@ -219,7 +249,7 @@
         renderList(found, c);
       })
       .catch(function () { setNote('Search is not available right now. Please try again.'); });
-  };
+  }
   document.getElementById('clear').onclick = function () { document.getElementById('city').value = ''; showAll(); };
 
   function setNote(t) { document.getElementById('note').innerHTML = t; }
