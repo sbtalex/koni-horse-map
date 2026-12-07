@@ -1,0 +1,30 @@
+name: Update horse map
+
+on:
+  schedule:
+    - cron: '17 4 * * *'   # every day ~06:17 Kyiv time
+  workflow_dispatch:        # "Run workflow" button for a manual update
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build horses.json from Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          HORSES_DB_ID: ${{ secrets.HORSES_DB_ID }}
+        run: node scripts/build-data.mjs --out .
+      - name: Commit if changed
+        run: |
+          git config user.name "horse-map-bot"
+          git config user.email "horse-map-bot@users.noreply.github.com"
+          git add horses.json data/geocache.json
+          git diff --cached --quiet || git commit -m "Update horse data"
+          git push
