@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KONI — all horses map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<style>
+  :root { --accent:#b5562f; --ink:#1f1f1f; --muted:#6b6b6b; --line:#e6e1dc; --bg:#faf8f6; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .app { display:grid; grid-template-columns:340px 1fr; grid-template-rows:auto 1fr; height:100%; }
+  header { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:10px 14px;
+           background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; }
+  header small { color:var(--muted); font-weight:400; }
+  .badge { font-size:11px; background:var(--ink); color:#fff; border-radius:10px; padding:2px 8px; }
+  form { display:flex; flex-wrap:wrap; gap:8px; margin-left:auto; }
+  input, select, button { font:inherit; font-size:14px; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  input { width:200px; }
+  button { cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  aside { overflow:auto; background:#fff; border-right:1px solid var(--line); }
+  aside .note { padding:12px 14px; color:var(--muted); font-size:13px; border-bottom:1px solid var(--line); }
+  #map { min-height:300px; }
+  .item { display:flex; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); cursor:pointer; font-size:13px; }
+  .item:hover { background:var(--bg); }
+  .item img { width:64px; height:48px; object-fit:cover; border-radius:5px; background:#eee; flex:none; }
+  .item .t { font-weight:700; }
+  .item .m { color:var(--muted); }
+  .item .d { margin-left:auto; color:var(--accent); font-weight:600; white-space:nowrap; }
+  .card { display:flex; flex-direction:column; gap:3px; font-size:13px; line-height:1.35; min-width:170px; }
+  .card + .card { border-top:1px solid var(--line); padding-top:10px; margin-top:10px; }
+  .card img { width:100%; max-width:220px; height:140px; object-fit:cover; border-radius:6px; background:#eee; margin-bottom:4px; }
+  .card .cid { font-weight:700; }
+  .card a { color:var(--accent); }
+  .cards { max-height:320px; overflow:auto; }
+  .pin { background:var(--accent); color:#fff; border:2px solid #fff; border-radius:14px; box-shadow:0 1px 4px rgba(0,0,0,.35);
+         font:700 11px/1 system-ui,sans-serif; padding:5px 7px; white-space:nowrap; transform:translate(-50%,-50%); display:inline-block; }
+  .pin.approx { background:#c98f6f; border-style:dashed; }
+  .pin.dim { opacity:.35; }
+  .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background:rgba(181,86,47,.25) !important; }
+  .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background:var(--accent) !important; color:#fff; font-weight:700; }
+  .lock { position:fixed; inset:0; background:var(--bg); display:flex; align-items:center; justify-content:center; z-index:2000; }
+  .lock form { flex-direction:column; margin:0; background:#fff; padding:24px; border:1px solid var(--line); border-radius:12px; }
+  @media (max-width: 760px) {
+    .app { grid-template-columns:1fr; grid-template-rows:auto 55vh 1fr; }
+    aside { grid-row:3; border-right:0; border-top:1px solid var(--line); }
+    form { margin-left:0; width:100%; } input { flex:1; width:auto; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Horses on the map <small id="count"></small></h1>
+    <span class="badge" id="teamBadge" hidden>Team</span>
+    <form id="search">
+      <input id="city" placeholder="City, e.g. Utrecht" autocomplete="off">
+      <select id="radius" aria-label="Radius">
+        <option value="25">25 km</option><option value="50" selected>50 km</option>
+        <option value="100">100 km</option><option value="200">200 km</option><option value="500">500 km</option>
+      </select>
+      <button class="primary" type="submit">Search</button>
+      <button type="button" id="clear">Show all</button>
+    </form>
+  </header>
+  <aside id="side"><div class="note" id="note">Loading…</div><div id="list"></div></aside>
+  <div id="map"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+/*
+  General map of all horses, for the team (password). City level, status, link to the Notion card.
+  Data: horses.json, rebuilt daily from Notion by GitHub Actions.
+  Search: type a city, pick a radius → horses within that distance, nearest first.
+  Horses without a city sit in the centre of their country (dashed pin) and are not counted in radius results.
+*/
+(function () {
+  var TEAM = true;
+  var PASS_HASH = '6396671e08ddc88fa02ae61136833abcb7918521d84e54ba76279f676f922179';
+  var CLOUD = 'https://res.cloudinary.com/datkak4dp/image/upload/';
+
+  var map = L.map('map', { scrollWheelZoom: true }).setView([51.5, 7.5], 5);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
+  var cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 45 });
+  map.addLayer(cluster);
+
+  var horses = [], groups = [], circle = null, centerMarker = null;
+
+  if (TEAM) unlock().then(load); else load();
+
+  function unlock() {
+    document.getElementById('teamBadge').hidden = false;
+    try { if (sessionStorage.getItem('koni-team') === PASS_HASH) return Promise.resolve(); } catch (e) {}
+    return new Promise(function (resolve) {
+      var box = document.createElement('div');
+      box.className = 'lock';
+      box.innerHTML = '<form><b>Team map</b><input type="password" placeholder="Password" autofocus><button class="primary">Open</button><small style="color:#b00" hidden>Wrong password</small></form>';
+      document.body.appendChild(box);
+      var f = box.querySelector('form');
+      f.onsubmit = function (e) {
+        e.preventDefault();
+        sha256(f.querySelector('input').value).then(function (h) {
+          if (h !== PASS_HASH) { f.querySelector('small').hidden = false; return; }
+          try { sessionStorage.setItem('koni-team', h); } catch (e2) {}
+          box.remove(); resolve();
+        });
+      };
+    });
+  }
+
+  function sha256(s) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) {
+      return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+    });
+  }
+
+  function load() {
+    fetch('horses.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+      horses = (d.horses || []).filter(function (h) { return h.lat != null; });
+      var missing = (d.horses || []).length - horses.length;
+      document.getElementById('count').textContent = horses.length + ' horses' + (missing ? ' · ' + missing + ' without location' : '');
+      draw();
+      showAll(d.updated);
+    }).catch(function () { setNote('Could not load the horses. Please refresh the page.'); });
+  }
+
+  // One pin per place; a pin shows how many horses are there.
+  function draw() {
+    var byPlace = {};
+    horses.forEach(function (h) { var k = h.lat + ',' + h.lng; (byPlace[k] = byPlace[k] || []).push(h); });
+    groups = Object.keys(byPlace).map(function (k) {
+      var g = byPlace[k];
+      var icon = L.divIcon({ className: '', iconSize: null,
+        html: '<span class="pin' + (g[0].approx ? ' approx' : '') + '">' + (g.length > 1 ? g.length + ' horses' : 'ID ' + esc(g[0].id)) + '</span>' });
+      var m = L.marker([g[0].lat, g[0].lng], { icon: icon }).bindPopup('<div class="cards">' + g.map(card).join('') + '</div>', { maxWidth: 260 });
+      g.forEach(function (h) { h.marker = m; });
+      return { horses: g, marker: m };
+    });
+    cluster.addLayers(groups.map(function (g) { return g.marker; }));
+    if (groups.length) map.fitBounds(cluster.getBounds(), { padding: [30, 30], maxZoom: 9 });
+  }
+
+  function card(h) {
+    var r = [];
+    if (h.photo) r.push('<img src="' + esc(thumb(h.photo)) + '" alt="" loading="lazy" onerror="this.remove()">');
+    r.push('<div class="cid">ID ' + esc(h.id) + '</div>');
+    r.push('<div>' + place(h) + '</div>');
+    if (h.sex) r.push('<div>' + esc(h.sex) + '</div>');
+    if (h.age) r.push('<div>' + esc(h.age) + '</div>');
+    if (TEAM && h.status) r.push('<div><i>' + esc(h.status) + '</i></div>');
+    if (TEAM && h.url) r.push('<div><a href="' + esc(h.url) + '" target="_blank" rel="noopener">Open in Notion</a></div>');
+    return '<div class="card">' + r.join('') + '</div>';
+  }
+
+  function place(h) {
+    return h.approx ? esc(h.country) + ' (city not specified)' : esc([h.country, h.city].filter(Boolean).join(', '));
+  }
+
+  function thumb(u) {
+    if (!/^https?:/.test(u)) u = CLOUD + u;
+    return u.replace(/^http:/, 'https:').replace(/(res\.cloudinary\.com\/[^\/]+\/image\/upload\/)(?!c_)/, '$1c_fill,w_440,h_280,q_auto,f_auto/');
+  }
+
+  function showAll(updated) {
+    if (circle) { map.removeLayer(circle); circle = null; }
+    if (centerMarker) { map.removeLayer(centerMarker); centerMarker = null; }
+    setNote('All horses. Type a city and pick a radius to find horses nearby.' + (updated ? ' Updated ' + new Date(updated).toLocaleDateString('en-GB') + '.' : ''));
+    renderList(horses.slice());
+  }
+
+  function renderList(list, from) {
+    var el = document.getElementById('list');
+    el.innerHTML = '';
+    list.slice(0, 300).forEach(function (h) {
+      var d = document.createElement('div');
+      d.className = 'item';
+      d.innerHTML = (h.photo ? '<img src="' + esc(thumb(h.photo)) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
+        '<div><div class="t">ID ' + esc(h.id) + '</div><div class="m">' + place(h) + '</div><div class="m">' +
+        esc([h.sex, h.age].filter(Boolean).join(' · ')) + '</div></div>' +
+        (from ? '<div class="d">' + Math.round(h.dist) + ' km</div>' : '');
+      d.onclick = function () {
+        cluster.zoomToShowLayer(h.marker, function () { h.marker.openPopup(); });
+      };
+      el.appendChild(d);
+    });
+    if (list.length > 300) el.insertAdjacentHTML('beforeend', '<div class="note">…and ' + (list.length - 300) + ' more. Narrow the search.</div>');
+  }
+
+  document.getElementById('search').onsubmit = function (e) {
+    e.preventDefault();
+    var q = document.getElementById('city').value.trim();
+    var km = Number(document.getElementById('radius').value);
+    if (!q) return showAll();
+    setNote('Searching “' + q + '”…');
+    fetch('https://photon.komoot.io/api/?limit=1&lang=en&lat=51&lon=8&q=' + encodeURIComponent(q))
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var f = (j.features || [])[0];
+        if (!f) return setNote('City “' + q + '” not found. Try another spelling.');
+        var c = L.latLng(f.geometry.coordinates[1], f.geometry.coordinates[0]);
+        var name = [f.properties.name, f.properties.country].filter(Boolean).join(', ');
+        if (circle) map.removeLayer(circle);
+        if (centerMarker) map.removeLayer(centerMarker);
+        circle = L.circle(c, { radius: km * 1000, color: '#b5562f', weight: 2, fillOpacity: 0.06 }).addTo(map);
+        centerMarker = L.circleMarker(c, { radius: 6, color: '#1f1f1f', fillColor: '#fff', fillOpacity: 1 }).addTo(map).bindTooltip(name);
+        map.fitBounds(circle.getBounds(), { padding: [20, 20] });
+        var found = horses.filter(function (h) { return !h.approx; }).map(function (h) {
+          h.dist = c.distanceTo([h.lat, h.lng]) / 1000; return h;
+        }).filter(function (h) { return h.dist <= km; }).sort(function (a, b) { return a.dist - b.dist; });
+        var approx = horses.filter(function (h) { return h.approx; }).length;
+        setNote(found.length + ' horse' + (found.length === 1 ? '' : 's') + ' within ' + km + ' km of ' + esc(name) + '.' +
+          (approx ? ' ' + approx + ' horses have no city yet and are not included.' : ''));
+        renderList(found, c);
+      })
+      .catch(function () { setNote('Search is not available right now. Please try again.'); });
+  };
+  document.getElementById('clear').onclick = function () { document.getElementById('city').value = ''; showAll(); };
+
+  function setNote(t) { document.getElementById('note').innerHTML = t; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+})();
+</script>
+</body>
+</html>
