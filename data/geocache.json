@@ -1,0 +1,1959 @@
+{
+ "nl|marum": [
+  53.1442,
+  6.2647
+ ],
+ "be|peer": [
+  51.1319,
+  5.4546
+ ],
+ "de|bad zwischenahn": [
+  53.1614,
+  8.046
+ ],
+ "de|heidesheim am rhein": [
+  49.9947,
+  8.1135
+ ],
+ "de|hittbergen": [
+  53.3453,
+  10.5939
+ ],
+ "de|wehringen": [
+  48.2463,
+  10.8003
+ ],
+ "nl|strijen": [
+  51.7429,
+  4.5542
+ ],
+ "de|nrw": [
+  51.4789,
+  7.5544
+ ],
+ "-|luxembourg": [
+  49.8159,
+  6.1297
+ ],
+ "nl|hertogenbosch": [
+  51.6889,
+  5.3031
+ ],
+ "nl|noordbeemster": [
+  52.5795,
+  4.9323
+ ],
+ "nl|hillegom": [
+  52.2923,
+  4.5835
+ ],
+ "nl|didam": [
+  51.9375,
+  6.1278
+ ],
+ "nl|heiloo": [
+  52.605,
+  4.7125
+ ],
+ "nl|almere": [
+  52.4418,
+  5.2093
+ ],
+ "be|lier": [
+  51.1311,
+  4.5697
+ ],
+ "de|40822 mettmann": [
+  51.2571,
+  6.9779
+ ],
+ "de|49536 lienen": [
+  52.1322,
+  7.933
+ ],
+ "de|86517 wehringen": [
+  48.249,
+  10.8041
+ ],
+ "de|37308 glasehausen": [
+  51.4408,
+  10.1535
+ ],
+ "de|27612 loxstedt": [
+  53.4556,
+  8.6146
+ ],
+ "de|53859 niederkassel": [
+  50.8136,
+  7.0503
+ ],
+ "de|83607 holzkirchen": [
+  47.8642,
+  11.6793
+ ],
+ "be|bredene": [
+  51.2389,
+  2.9724
+ ],
+ "de|67808 weitersweiler": [
+  49.6143,
+  7.9976
+ ],
+ "de|48612 horstmar": [
+  52.0995,
+  7.2975
+ ],
+ "de|49685 lastrup": [
+  52.7964,
+  7.8643
+ ],
+ "nl|obbicht": [
+  51.0271,
+  5.7822
+ ],
+ "nl|roosendaal": [
+  51.5331,
+  4.4561
+ ],
+ "de|gräfenhainichen": [
+  51.7309,
+  12.4589
+ ],
+ "nl|liempde": [
+  51.5705,
+  5.3713
+ ],
+ "de|bad homburg vor der höhe": [
+  50.2284,
+  8.613
+ ],
+ "de|bad birnbach": [
+  48.4431,
+  13.0894
+ ],
+ "de|telgte": [
+  51.9835,
+  7.7849
+ ],
+ "nl|zuid-beijerland": [
+  51.7507,
+  4.3666
+ ],
+ "de|sachsen": [
+  50.9296,
+  13.4585
+ ],
+ "de|ganschow": [
+  53.7442,
+  12.1136
+ ],
+ "de|weitersweiler": [
+  49.6151,
+  7.9959
+ ],
+ "nl|heteren": [
+  51.9554,
+  5.7573
+ ],
+ "nl|hapert": [
+  51.371,
+  5.2519
+ ],
+ "nl|diessen": [
+  51.4762,
+  5.1751
+ ],
+ "nl|uden": [
+  51.6591,
+  5.6149
+ ],
+ "nl|nederweert": [
+  51.2919,
+  5.7481
+ ],
+ "nl|ede": [
+  52.0717,
+  5.7455
+ ],
+ "de|neu-anspach": [
+  50.2963,
+  8.5066
+ ],
+ "de|lienen": [
+  52.1467,
+  7.9748
+ ],
+ "be|brussels": [
+  50.8467,
+  4.3525
+ ],
+ "nl|zeeland": [
+  51.4163,
+  3.7028
+ ],
+ "de|neuenkirchen": [
+  53.8,
+  13.5678
+ ],
+ "nl|haaksbergen": [
+  52.1565,
+  6.7402
+ ],
+ "nl|reeuwijk": [
+  52.045,
+  4.7225
+ ],
+ "nl|houten": [
+  52.0081,
+  5.1777
+ ],
+ "nl|ellemeet": [
+  51.7299,
+  3.816
+ ],
+ "de|roßdorf": [
+  50.7042,
+  10.216
+ ],
+ "de|priestewitz": [
+  51.2535,
+  13.5094
+ ],
+ "de|velpke": [
+  52.4097,
+  10.9507
+ ],
+ "nl|achterveld": [
+  52.1357,
+  5.4966
+ ],
+ "de|riedstadt": [
+  49.8425,
+  8.4829
+ ],
+ "de|tauberrettersheim": [
+  49.4986,
+  9.9357
+ ],
+ "de|berlin": [
+  52.5174,
+  13.3951
+ ],
+ "de|chorin": [
+  52.9066,
+  13.874
+ ],
+ "de|gronau": [
+  52.0842,
+  9.7752
+ ],
+ "de|lohne": [
+  52.6653,
+  8.2364
+ ],
+ "nl|bodegraven": [
+  52.0834,
+  4.7511
+ ],
+ "de|werne": [
+  51.6627,
+  7.6355
+ ],
+ "de|wolfsburg": [
+  52.4206,
+  10.7862
+ ],
+ "nl|limburg": [
+  51.2015,
+  5.9046
+ ],
+ "nl|rucphen": [
+  51.5209,
+  4.5694
+ ],
+ "nl|etten-leur": [
+  51.5696,
+  4.6357
+ ],
+ "de|oberbayern": [
+  48.2406,
+  11.9699
+ ],
+ "de|hessen": [
+  50.6081,
+  9.0285
+ ],
+ "nl|werkendam": [
+  51.8079,
+  4.8987
+ ],
+ "de|osten": [
+  53.7296,
+  9.2313
+ ],
+ "de|braunschweig": [
+  52.2647,
+  10.5236
+ ],
+ "de|fürstenau": [
+  52.5168,
+  7.675
+ ],
+ "be|ghent": [
+  51.0538,
+  3.725
+ ],
+ "nl|haarle": [
+  52.3592,
+  6.3806
+ ],
+ "nl|weert": [
+  51.2356,
+  5.7051
+ ],
+ "nl|aalsmeer": [
+  52.261,
+  4.7592
+ ],
+ "nl|oudewater": [
+  52.0248,
+  4.8557
+ ],
+ "de|kirchlinteln": [
+  52.9245,
+  9.3776
+ ],
+ "nl|amsterdam": [
+  52.3731,
+  4.8925
+ ],
+ "de|grebin": [
+  54.198,
+  10.4939
+ ],
+ "nl|oud gastel": [
+  51.5876,
+  4.46
+ ],
+ "de|hagen am teutobirger wald": null,
+ "de|lingen": [
+  52.5225,
+  7.3166
+ ],
+ "de|munich": [
+  48.1371,
+  11.5754
+ ],
+ "de|pulheim": [
+  50.998,
+  6.8025
+ ],
+ "de|wuppertal": [
+  51.264,
+  7.178
+ ],
+ "de|lippetal": [
+  51.6516,
+  8.0788
+ ],
+ "de|bispingen": [
+  53.0823,
+  9.9965
+ ],
+ "nl|almkerk": [
+  51.7706,
+  4.9607
+ ],
+ "de|lastrup": [
+  52.7964,
+  7.8643
+ ],
+ "de|greven": [
+  53.4777,
+  10.7992
+ ],
+ "de|etschberg": [
+  49.5127,
+  7.4245
+ ],
+ "de|krefeld": [
+  51.3331,
+  6.5623
+ ],
+ "nl|boven-leeuwen": [
+  51.8845,
+  5.5516
+ ],
+ "de|niederkrüchten": [
+  51.2,
+  6.2197
+ ],
+ "de|vlotho-exter": [
+  52.137,
+  8.7784
+ ],
+ "de|hagen": [
+  51.3583,
+  7.4733
+ ],
+ "nl|nistelrode": [
+  51.7046,
+  5.5614
+ ],
+ "de|kiel": [
+  54.3227,
+  10.1356
+ ],
+ "nl|kruisland": [
+  51.5688,
+  4.4068
+ ],
+ "nl|scharendijke": [
+  51.738,
+  3.8404
+ ],
+ "nl|gameren": [
+  51.8001,
+  5.2057
+ ],
+ "nl|wamel": [
+  51.881,
+  5.467
+ ],
+ "de|vechta": [
+  52.7311,
+  8.2873
+ ],
+ "nl|delfgauw": [
+  52.0096,
+  4.3956
+ ],
+ "de|melle": [
+  52.195,
+  8.3475
+ ],
+ "de|jengen": [
+  47.9892,
+  10.703
+ ],
+ "nl|groningen": [
+  53.2191,
+  6.568
+ ],
+ "nl|mander": [
+  52.4441,
+  6.8244
+ ],
+ "nl|vijfhuizen": [
+  52.3508,
+  4.6782
+ ],
+ "nl|wemeldinge": [
+  51.5184,
+  3.9951
+ ],
+ "nl|elshout": [
+  51.7012,
+  5.1397
+ ],
+ "de|valluhn": [
+  53.5262,
+  10.843
+ ],
+ "nl|voorthuizen": [
+  52.1872,
+  5.6072
+ ],
+ "nl|gelderland": [
+  52.1014,
+  5.9516
+ ],
+ "de|aachen": [
+  50.7764,
+  6.0839
+ ],
+ "de|recklinghausen": [
+  51.6144,
+  7.1979
+ ],
+ "de|bad homburg": [
+  50.2284,
+  8.613
+ ],
+ "nl|boven leeuwen": [
+  51.8845,
+  5.5516
+ ],
+ "de|friesoythe": [
+  53.0206,
+  7.8592
+ ],
+ "de|rastede": [
+  53.2467,
+  8.2019
+ ],
+ "be|genappe": [
+  50.6109,
+  4.4511
+ ],
+ "nl|drenthe": [
+  52.9068,
+  6.6368
+ ],
+ "nl|elburg": [
+  52.4157,
+  5.8413
+ ],
+ "nl|echtenerburg": null,
+ "de|göttingen": [
+  51.5328,
+  9.9352
+ ],
+ "de|herbstein": [
+  50.5609,
+  9.3805
+ ],
+ "de|gutow-ganschow": [
+  53.7442,
+  12.1136
+ ],
+ "de|frankfurt": [
+  50.1106,
+  8.6821
+ ],
+ "nl|borssele": [
+  51.4255,
+  3.7379
+ ],
+ "de|sottrum": [
+  53.1162,
+  9.2354
+ ],
+ "de|rommerskirchen": [
+  51.0634,
+  6.6979
+ ],
+ "nl|hunsel": [
+  51.1894,
+  5.8126
+ ],
+ "de|schleswig-holstein": [
+  54.1854,
+  9.822
+ ],
+ "de|mondorf": [
+  50.776,
+  7.0717
+ ],
+ "nl|nijmegen": [
+  51.8475,
+  5.8638
+ ],
+ "nl|ritthem": [
+  51.4515,
+  3.6261
+ ],
+ "nl|malden": [
+  51.7802,
+  5.8539
+ ],
+ "nl|denekamp": [
+  52.3747,
+  7.0053
+ ],
+ "nl|zwoll": null,
+ "de|schlaitz": [
+  51.6592,
+  12.421
+ ],
+ "nl|beilen": [
+  52.8611,
+  6.5124
+ ],
+ "nl|andijk": [
+  52.7467,
+  5.2218
+ ],
+ "nl|brummen": [
+  52.1107,
+  6.1259
+ ],
+ "de|ibbenbüren": [
+  52.2775,
+  7.7151
+ ],
+ "be|boechout": [
+  51.1636,
+  4.4964
+ ],
+ "nl|emmer-compascuum": [
+  52.8115,
+  7.0462
+ ],
+ "nl|glimmen": [
+  53.1387,
+  6.6282
+ ],
+ "nl|genemuiden": [
+  52.6229,
+  6.0424
+ ],
+ "nl|gemonde": [
+  51.6204,
+  5.3556
+ ],
+ "nl|dongen": [
+  51.6429,
+  4.9579
+ ],
+ "de|stuttgart": [
+  48.7784,
+  9.18
+ ],
+ "de|lembeck": [
+  51.7583,
+  7.0019
+ ],
+ "de|viersen": [
+  51.2562,
+  6.3905
+ ],
+ "nl|vorden": [
+  52.1041,
+  6.3126
+ ],
+ "de|münster": [
+  51.9625,
+  7.6252
+ ],
+ "be|rumst": [
+  51.0793,
+  4.424
+ ],
+ "de|herrenberg": [
+  48.5964,
+  8.8702
+ ],
+ "be|arendonk": [
+  51.3202,
+  5.0865
+ ],
+ "nl|hoogle mierde": null,
+ "nl|someren": [
+  51.3863,
+  5.6889
+ ],
+ "de|lower saxony": [
+  52.8399,
+  9.076
+ ],
+ "nl|zottegem": null,
+ "de|würzburg": [
+  49.778,
+  9.9435
+ ],
+ "nl|nispen": [
+  51.4823,
+  4.4616
+ ],
+ "de|sprockhövel": [
+  51.3667,
+  7.2486
+ ],
+ "nl|otterlo": [
+  52.1015,
+  5.7721
+ ],
+ "de|alpen": [
+  51.5767,
+  6.5129
+ ],
+ "nl|chaam": [
+  51.5053,
+  4.8612
+ ],
+ "de|hollenstedt": [
+  53.3684,
+  9.7125
+ ],
+ "de|kirchdorf": [
+  52.5966,
+  8.8355
+ ],
+ "nl|minderhout": [
+  51.4381,
+  5.4982
+ ],
+ "be|brecht": [
+  51.3485,
+  4.6399
+ ],
+ "nl|winschoten": [
+  53.143,
+  7.0381
+ ],
+ "de|dusseldorf": [
+  51.2254,
+  6.7763
+ ],
+ "be|duffel": [
+  51.0957,
+  4.5062
+ ],
+ "nl|bergen op zoom": [
+  51.4945,
+  4.2872
+ ],
+ "de|24610 gönnebek": [
+  54.0471,
+  10.1813
+ ],
+ "be|breendonk": [
+  51.0425,
+  4.3245
+ ],
+ "nl|sint-truiden": [
+  52.3437,
+  4.8125
+ ],
+ "be|bree": [
+  51.1416,
+  5.5975
+ ],
+ "nl|beuningen": [
+  51.8587,
+  5.7674
+ ],
+ "nl|loon op zand": [
+  51.6411,
+  5.0487
+ ],
+ "nl|ospel": [
+  51.298,
+  5.7836
+ ],
+ "be|mol": [
+  51.184,
+  5.1155
+ ],
+ "nl|hem": [
+  52.6608,
+  5.1835
+ ],
+ "nl|venlo": [
+  51.3924,
+  6.1512
+ ],
+ "nl|wezep": [
+  52.4542,
+  6.0028
+ ],
+ "nl|lelystad": [
+  52.5367,
+  5.3611
+ ],
+ "nl|einighausen": [
+  51.0026,
+  5.8264
+ ],
+ "nl|broerksterwoude": null,
+ "nl|burgh-haamstede": [
+  51.7022,
+  3.7221
+ ],
+ "be|bilzen": [
+  50.8708,
+  5.5181
+ ],
+ "nl|dordrecht": [
+  51.769,
+  4.6868
+ ],
+ "de|cologne": [
+  50.9384,
+  6.96
+ ],
+ "nl|friesland": [
+  53.0924,
+  5.777
+ ],
+ "be|meldert": [
+  50.7882,
+  4.8372
+ ],
+ "nl|oosterhout": [
+  51.6322,
+  4.863
+ ],
+ "nl|kamerik": [
+  52.1113,
+  4.8936
+ ],
+ "nl|schaijk": [
+  51.7464,
+  5.6315
+ ],
+ "nl|volkel": [
+  51.6441,
+  5.6557
+ ],
+ "nl|haaren": [
+  51.6023,
+  5.2275
+ ],
+ "nl|renswoude": [
+  52.0724,
+  5.5309
+ ],
+ "nl|de wijk": [
+  52.6721,
+  6.2887
+ ],
+ "nl|vierhuizen": [
+  53.0446,
+  5.453
+ ],
+ "be|diepenbeek": [
+  50.9125,
+  5.4193
+ ],
+ "nl|lutjewinkel": [
+  52.7674,
+  4.8855
+ ],
+ "de|mülheim an der ruhr": [
+  51.4273,
+  6.8829
+ ],
+ "nl|boxtel": [
+  51.5891,
+  5.3158
+ ],
+ "nl|emgond": null,
+ "nl|oud-beijerland": [
+  51.8214,
+  4.4165
+ ],
+ "nl|purmerend": [
+  52.5025,
+  4.9615
+ ],
+ "de|bonen": [
+  51.5981,
+  7.7589
+ ],
+ "nl|winsum": [
+  53.3284,
+  6.5164
+ ],
+ "nl|hulsberg": [
+  50.8899,
+  5.8575
+ ],
+ "de|straubenhardt": [
+  48.8469,
+  8.5328
+ ],
+ "de|gleichen": [
+  51.4689,
+  10.0396
+ ],
+ "nl|ouddorp": [
+  51.8093,
+  3.9359
+ ],
+ "de|coesfeld": [
+  51.9459,
+  7.1691
+ ],
+ "nl|neerkant": [
+  51.3696,
+  5.8654
+ ],
+ "de|warendorf": [
+  51.9532,
+  7.9912
+ ],
+ "nl|horssen": [
+  51.8548,
+  5.6098
+ ],
+ "nl|stramproy": [
+  51.1932,
+  5.7235
+ ],
+ "nl|sint oedenrode": [
+  51.5646,
+  5.461
+ ],
+ "nl|hoogersmilde": [
+  52.9054,
+  6.3969
+ ],
+ "nl|appelscha": [
+  52.9524,
+  6.3441
+ ],
+ "de|osnabrück": [
+  52.272,
+  8.0476
+ ],
+ "nl|werkhoven": [
+  52.0264,
+  5.2441
+ ],
+ "de|zweibrücken": [
+  49.2487,
+  7.3642
+ ],
+ "nl|oploo": [
+  51.6073,
+  5.8738
+ ],
+ "nl|oss": [
+  51.7784,
+  5.5321
+ ],
+ "nl|asten": [
+  51.3869,
+  5.7914
+ ],
+ "de|willich": [
+  51.2641,
+  6.5447
+ ],
+ "nl|kiel-windeweer": [
+  53.1232,
+  6.7712
+ ],
+ "nl|sint-maartensdijk": [
+  51.5488,
+  4.0783
+ ],
+ "nl|hulten": [
+  51.5725,
+  4.9539
+ ],
+ "nl|middelburg": [
+  51.4997,
+  3.6137
+ ],
+ "de|niederkassel": [
+  50.8137,
+  7.0352
+ ],
+ "de|visbek": [
+  52.8338,
+  8.3148
+ ],
+ "de|osnabruck": [
+  52.272,
+  8.0476
+ ],
+ "de|bönen": [
+  51.5981,
+  7.7589
+ ],
+ "nl|kamperveen": [
+  52.5025,
+  5.9322
+ ],
+ "nl|dodewaard": [
+  51.914,
+  5.6569
+ ],
+ "nl|zwolle": [
+  52.5146,
+  6.0977
+ ],
+ "nl|nijeholtwolde": [
+  52.8941,
+  5.9845
+ ],
+ "nl|schijndel": [
+  51.6177,
+  5.4363
+ ],
+ "nl|eibergen": [
+  52.1033,
+  6.6512
+ ],
+ "nl|middenbeemster": [
+  52.5489,
+  4.9146
+ ],
+ "nl|ruinerwold": [
+  52.7217,
+  6.246
+ ],
+ "nl|heeswijk-dinther": [
+  51.6494,
+  5.474
+ ],
+ "nl|heemskerk": [
+  52.5103,
+  4.6723
+ ],
+ "nl|barchem": [
+  52.1254,
+  6.4437
+ ],
+ "nl|north brabant": [
+  51.6018,
+  5.4441
+ ],
+ "nl|sprang-capelle": [
+  51.6705,
+  5.0253
+ ],
+ "nl|winterswijk": [
+  51.968,
+  6.7379
+ ],
+ "nl|dreumel": [
+  51.8478,
+  5.4304
+ ],
+ "nl|beemster": [
+  52.5625,
+  4.9199
+ ],
+ "nl|limbricht": [
+  51.0121,
+  5.8384
+ ],
+ "nl|utrecht": [
+  52.0842,
+  5.0988
+ ],
+ "de|nordhorn": [
+  52.436,
+  7.0708
+ ],
+ "de|werl holtum": [
+  51.5454,
+  7.8485
+ ],
+ "nl|ommeren": [
+  51.9464,
+  5.4959
+ ],
+ "nl|oosteind": [
+  51.6451,
+  4.9006
+ ],
+ "de|münster-handorf": [
+  51.9882,
+  7.6998
+ ],
+ "nl|wenum wiesel": [
+  52.2547,
+  5.9633
+ ],
+ "de|bielefeld": [
+  52.0191,
+  8.531
+ ],
+ "nl|bovensmilde": [
+  52.976,
+  6.4814
+ ],
+ "nl|wenum": [
+  52.2547,
+  5.9633
+ ],
+ "nl|groesbeek": [
+  51.7741,
+  5.9305
+ ],
+ "be|wuustwezel": [
+  51.392,
+  4.5991
+ ],
+ "de|kranzberg": [
+  48.4061,
+  11.613
+ ],
+ "nl|harlingen": [
+  53.1752,
+  5.4142
+ ],
+ "nl|hoi": [
+  52.3644,
+  6.4619
+ ],
+ "nl|raalte": [
+  52.3874,
+  6.3078
+ ],
+ "nl|herpen": [
+  51.7728,
+  5.6423
+ ],
+ "nl|wilp": [
+  52.2185,
+  6.1469
+ ],
+ "nl|haarzuilens": [
+  52.121,
+  4.9981
+ ],
+ "be|sankt vith": [
+  50.2804,
+  6.1259
+ ],
+ "nl|erp": [
+  51.6005,
+  5.6065
+ ],
+ "nl|lunteren": [
+  52.0865,
+  5.6191
+ ],
+ "nl|maartensdijkseweg": [
+  52.1603,
+  5.2015
+ ],
+ "nl|koopmansweg": [
+  52.2839,
+  6.1426
+ ],
+ "nl|stuifzand": [
+  52.7482,
+  6.5009
+ ],
+ "nl|de mortel": [
+  51.5403,
+  5.7089
+ ],
+ "nl|arnhem": [
+  52.0057,
+  5.8762
+ ],
+ "nl|spijk": [
+  53.3889,
+  6.8364
+ ],
+ "de|selsingen": [
+  53.3737,
+  9.2206
+ ],
+ "nl|ossengang": [
+  53.3523,
+  6.6371
+ ],
+ "nl|barneveld": [
+  52.1715,
+  5.6454
+ ],
+ "be|limburg": [
+  50.9978,
+  5.4454
+ ],
+ "be|meerhout": [
+  51.1317,
+  5.0772
+ ],
+ "nl|abcoude": [
+  52.2703,
+  4.971
+ ],
+ "nl|nulandseweerscheut": null,
+ "nl|pijnacker": [
+  52.0201,
+  4.4342
+ ],
+ "nl|hardinxveld - giessendam": [
+  51.8297,
+  4.8435
+ ],
+ "nl|seleviahoeve": null,
+ "nl|emst": [
+  52.3182,
+  5.9759
+ ],
+ "de|westerkappeln": [
+  52.3142,
+  7.8772
+ ],
+ "nl|bergharen": [
+  51.8505,
+  5.6658
+ ],
+ "nl|steensel": [
+  51.378,
+  5.3524
+ ],
+ "nl|de lutte": [
+  52.3144,
+  6.9906
+ ],
+ "de|dinslaken": [
+  51.5624,
+  6.7345
+ ],
+ "nl|kring van dorth": [
+  52.2285,
+  6.2877
+ ],
+ "nl|dronten": [
+  52.5138,
+  5.7263
+ ],
+ "nl|niveau": [
+  53.1892,
+  5.7238
+ ],
+ "be|rebecq": [
+  50.6736,
+  4.135
+ ],
+ "nl|joure": [
+  52.9644,
+  5.8027
+ ],
+ "nl|nieuw-vennep": [
+  52.2646,
+  4.634
+ ],
+ "nl|enschede": [
+  52.221,
+  6.8941
+ ],
+ "be|wallonie": [
+  50.3155,
+  5.0098
+ ],
+ "nl|gieten": [
+  53.0033,
+  6.7638
+ ],
+ "nl|rijsbergen": [
+  51.5159,
+  4.7005
+ ],
+ "de|unna": [
+  51.5349,
+  7.689
+ ],
+ "nl|heesch": [
+  51.7352,
+  5.5266
+ ],
+ "nl|schoonloo": [
+  52.9054,
+  6.7017
+ ],
+ "nl|ovezande": [
+  51.4285,
+  3.8224
+ ],
+ "nl|bleiswijk": [
+  52.011,
+  4.5311
+ ],
+ "nl|assen": [
+  52.9972,
+  6.5506
+ ],
+ "de|speichersdorf": [
+  49.8686,
+  11.7807
+ ],
+ "de|bremen": [
+  53.0758,
+  8.8072
+ ],
+ "de|dortmund": [
+  51.5142,
+  7.4653
+ ],
+ "nl|vledder": [
+  52.8575,
+  6.2102
+ ],
+ "nl|koekange": [
+  52.7018,
+  6.318
+ ],
+ "de|perl": [
+  49.502,
+  6.4292
+ ],
+ "be|puurs": [
+  51.0762,
+  4.2817
+ ],
+ "de|gembloux": null,
+ "be|wingene": [
+  51.0582,
+  3.278
+ ],
+ "de|bramsche": [
+  52.4201,
+  8.0119
+ ],
+ "de|ludwigsburg": [
+  48.8954,
+  9.1895
+ ],
+ "nl|heikenszand": null,
+ "de|stoetze": [
+  53.0665,
+  10.7858
+ ],
+ "de|düsseldorf": [
+  51.2254,
+  6.7763
+ ],
+ "de|heinsberg": [
+  51.0654,
+  6.0984
+ ],
+ "de|deutschland": [
+  51.1638,
+  10.4478
+ ],
+ "de|ense": [
+  51.502,
+  7.9722
+ ],
+ "be|nijlen": [
+  51.161,
+  4.6703
+ ],
+ "nl|haghort": null,
+ "nl|maasland": [
+  51.9367,
+  4.274
+ ],
+ "be|de haan": [
+  51.2671,
+  3.0408
+ ],
+ "nl|eindhoven": [
+  51.4393,
+  5.4786
+ ],
+ "nl|veghel": [
+  51.6135,
+  5.5447
+ ],
+ "nl|hekelingen": [
+  51.8264,
+  4.3439
+ ],
+ "de|memmingen": [
+  47.9816,
+  10.1687
+ ],
+ "nl|groenlo": [
+  52.0426,
+  6.617
+ ],
+ "de|kleve": [
+  51.7896,
+  6.1376
+ ],
+ "be|bilzen-hoeselt": [
+  50.8598,
+  5.501
+ ],
+ "de|gönnebek": [
+  54.0492,
+  10.177
+ ],
+ "de|cloppenburg": [
+  52.8461,
+  8.0439
+ ],
+ "de|recke": [
+  52.3703,
+  7.7175
+ ],
+ "de|wedemark": [
+  52.5577,
+  9.708
+ ],
+ "nl|zuidwolde": [
+  53.2607,
+  6.5919
+ ],
+ "nl|doorn": [
+  52.0333,
+  5.3456
+ ],
+ "nl|almelo": [
+  52.3446,
+  6.6575
+ ],
+ "nl|kampen": [
+  52.5559,
+  5.9033
+ ],
+ "nl|bilthoven": [
+  52.129,
+  5.2046
+ ],
+ "nl|wommels": [
+  53.109,
+  5.5881
+ ],
+ "nl|emmen": [
+  52.7529,
+  6.9525
+ ],
+ "nl|breda": [
+  51.5888,
+  4.776
+ ],
+ "nl|eersel": [
+  51.3933,
+  5.3414
+ ],
+ "de|dessau": [
+  51.831,
+  12.2431
+ ],
+ "be|brugge": [
+  51.2086,
+  3.2268
+ ],
+ "be|assenede": [
+  51.2276,
+  3.7533
+ ],
+ "nl|diever": [
+  52.8547,
+  6.3183
+ ],
+ "nl|beek": [
+  50.9269,
+  5.8107
+ ],
+ "de|senden": [
+  48.3252,
+  10.0471
+ ],
+ "be|den haan": [
+  51.2455,
+  4.7029
+ ],
+ "be|wanze": [
+  50.5369,
+  5.2144
+ ],
+ "nl|merksplas": null,
+ "nl|hoeven": [
+  51.5803,
+  4.5875
+ ],
+ "nl|ledeacker": [
+  51.6366,
+  5.8726
+ ],
+ "nl|susteren": [
+  51.0654,
+  5.8519
+ ],
+ "be|sint-niklaas": [
+  51.1687,
+  4.1019
+ ],
+ "de|limburg an der lahn": [
+  50.388,
+  8.0635
+ ],
+ "nl|benthuizen": [
+  52.0776,
+  4.5413
+ ],
+ "nl|moergestel": [
+  51.5448,
+  5.1806
+ ],
+ "de|ahaus": [
+  52.0762,
+  7.0049
+ ],
+ "nl|egmond": [
+  51.6531,
+  5.9401
+ ],
+ "nl|hooge mierde": [
+  51.3872,
+  5.1284
+ ],
+ "de|güby": [
+  54.4856,
+  9.6666
+ ],
+ "de|mulsum": [
+  53.669,
+  8.5454
+ ],
+ "nl|etten": [
+  51.9161,
+  6.3405
+ ],
+ "de|ostbevern": [
+  52.0362,
+  7.84
+ ],
+ "de|kempten allgäu": [
+  47.7267,
+  10.3169
+ ],
+ "de|bippen": [
+  52.5821,
+  7.7399
+ ],
+ "nl|amstelveen": [
+  52.3028,
+  4.8597
+ ],
+ "de|lindenhof-stockem": [
+  49.9256,
+  6.381
+ ],
+ "nl|clinge": [
+  51.2688,
+  4.0893
+ ],
+ "de|ilsfeld": [
+  49.0554,
+  9.2458
+ ],
+ "nl|rotterdam": [
+  51.9244,
+  4.4778
+ ],
+ "de|trierer": [
+  50.9778,
+  11.3171
+ ],
+ "de|steinach": [
+  48.3031,
+  8.0574
+ ],
+ "de|fredenbeck": [
+  53.5227,
+  9.3982
+ ],
+ "de|langwedel- völkersen": [
+  53.0018,
+  9.2307
+ ],
+ "de|holzmülheim - nettersheim": [
+  50.5,
+  6.7362
+ ],
+ "de|hatten": [
+  53.0352,
+  8.3235
+ ],
+ "be|kalmthout": [
+  51.3828,
+  4.4765
+ ],
+ "de|gutow": [
+  53.761,
+  12.1377
+ ],
+ "de|bötersen": [
+  53.1371,
+  9.3145
+ ],
+ "nl|de rips": [
+  51.5508,
+  5.8106
+ ],
+ "nl|axel": [
+  51.2674,
+  3.9072
+ ],
+ "de|greifenstein": [
+  50.5951,
+  8.2584
+ ],
+ "de|marbach an der lauter": null,
+ "be|meerle": [
+  51.4744,
+  4.8052
+ ],
+ "de|uelzen": [
+  52.9841,
+  10.5386
+ ],
+ "nl|wijdenes": [
+  52.6346,
+  5.1575
+ ],
+ "nl|rockanje": [
+  51.8707,
+  4.0699
+ ],
+ "de|heilbronn": [
+  49.1423,
+  9.2187
+ ],
+ "de|hepstedt": [
+  53.258,
+  9.0854
+ ],
+ "de|schüttorf": [
+  52.3073,
+  7.2136
+ ],
+ "de|oyten": [
+  53.0595,
+  9.0189
+ ],
+ "de|ovelgönne": [
+  53.3428,
+  8.421
+ ],
+ "de|kassel": [
+  51.3158,
+  9.4978
+ ],
+ "nl|pesse": [
+  52.7724,
+  6.4505
+ ],
+ "nl|spier": [
+  52.82,
+  6.4572
+ ],
+ "nl|nootdorp": [
+  52.0426,
+  4.3931
+ ],
+ "de|meppen": [
+  52.6947,
+  7.291
+ ],
+ "de|⁠kassel": [
+  51.3158,
+  9.4978
+ ],
+ "be|merksplas": [
+  51.358,
+  4.8627
+ ],
+ "be|molenbeersel": [
+  51.1693,
+  5.7374
+ ],
+ "be|lierde naar gent": null,
+ "nl|dorst": [
+  51.5898,
+  4.8583
+ ],
+ "be|sint-truiden": [
+  50.8153,
+  5.1859
+ ],
+ "de|minden": [
+  52.2881,
+  8.9169
+ ],
+ "be|balen": [
+  51.1727,
+  5.1941
+ ],
+ "be|leest": [
+  51.0351,
+  4.415
+ ],
+ "nl|woudenberg": [
+  52.0805,
+  5.4134
+ ],
+ "de|bedburg-hau": [
+  51.7625,
+  6.1933
+ ],
+ "be|ravels": [
+  51.3717,
+  4.9956
+ ],
+ "nl|steenbergen": [
+  51.6033,
+  4.3093
+ ],
+ "nl|oudesluis": [
+  52.8334,
+  4.8112
+ ],
+ "nl|de nieuwe heuvel": [
+  52.0739,
+  5.6362
+ ],
+ "de|hamburg": [
+  53.5502,
+  10.0013
+ ],
+ "de|neuberg": [
+  50.1971,
+  8.9864
+ ],
+ "de|bonefeld": [
+  50.5247,
+  7.49
+ ],
+ "de|böblingen": [
+  48.685,
+  9.0113
+ ],
+ "nl|herpt": [
+  51.7292,
+  5.1552
+ ],
+ "de|tegernsee": [
+  47.7099,
+  11.7543
+ ],
+ "de|rottach-egern": [
+  47.691,
+  11.7707
+ ],
+ "de|regensburg": [
+  49.0195,
+  12.0975
+ ],
+ "de|wadersioh": null,
+ "de|kürten": [
+  51.054,
+  7.2613
+ ],
+ "de|bendingbostel": [
+  52.9565,
+  9.4156
+ ],
+ "de|vechtehof-egbers": null,
+ "de|sassenberg": [
+  51.9882,
+  8.0407
+ ],
+ "nl|harskamp": [
+  52.1317,
+  5.7508
+ ],
+ "nl|haarlo": [
+  52.1126,
+  6.5808
+ ],
+ "be|begijnhoeve": [
+  51.3614,
+  4.3101
+ ],
+ "nl|den bommel": [
+  51.717,
+  4.2809
+ ],
+ "nl|herwijnen": [
+  51.8267,
+  5.1297
+ ],
+ "de|ochtrup": [
+  52.2102,
+  7.1888
+ ],
+ "nl|waspik": [
+  51.6875,
+  4.946
+ ],
+ "be|herselt": [
+  51.0535,
+  4.8833
+ ],
+ "de|bayern": [
+  48.9468,
+  11.4039
+ ],
+ "de|kevelaer": [
+  51.5803,
+  6.2456
+ ],
+ "be|beveren": [
+  51.2126,
+  4.2578
+ ],
+ "nl|epe": [
+  52.327,
+  5.9632
+ ],
+ "nl|prinsenbeek": [
+  51.6003,
+  4.7186
+ ],
+ "nl|geesteren": [
+  52.421,
+  6.7362
+ ],
+ "nl|stroe": [
+  52.1862,
+  5.6921
+ ],
+ "nl|sliedrecht": [
+  51.8309,
+  4.7698
+ ],
+ "nl|riethoven": [
+  51.353,
+  5.386
+ ],
+ "de|borken": [
+  51.8445,
+  6.8583
+ ],
+ "de|achern": [
+  48.63,
+  8.0736
+ ],
+ "de|⁠celle": [
+  52.6241,
+  10.0811
+ ],
+ "nl|swifterbant": [
+  52.5696,
+  5.6385
+ ],
+ "de|ehrenburg": [
+  52.7462,
+  8.7056
+ ],
+ "nl|tiel": [
+  51.8873,
+  5.4131
+ ],
+ "de|saarland": [
+  49.3842,
+  6.9537
+ ],
+ "be|breda": [
+  49.5742,
+  5.5353
+ ],
+ "nl|hellendoorn": [
+  52.3905,
+  6.4515
+ ],
+ "de|ottersberg": [
+  53.1112,
+  9.1423
+ ],
+ "de|schwanewede": [
+  53.2255,
+  8.5943
+ ],
+ "de|rheine-mesum": [
+  52.2232,
+  7.4855
+ ],
+ "nl|wijdewormer": [
+  52.5002,
+  4.8923
+ ],
+ "nl|deurne": [
+  51.4283,
+  5.828
+ ],
+ "de|kandern": [
+  47.7032,
+  7.6408
+ ],
+ "de|emsland": [
+  52.759,
+  7.4565
+ ],
+ "de|damme": [
+  52.5213,
+  8.1958
+ ],
+ "nl|banholt": [
+  50.7902,
+  5.8097
+ ],
+ "be|maldegem": [
+  51.2089,
+  3.4452
+ ],
+ "nl|maartensdijk": [
+  52.1583,
+  5.1731
+ ],
+ "be|velm": [
+  50.779,
+  5.1325
+ ],
+ "nl|krimpen aan den ijssel": [
+  51.9167,
+  4.6084
+ ],
+ "nl|harmelen": [
+  52.0915,
+  4.964
+ ],
+ "de|tutzing": [
+  47.9086,
+  11.2798
+ ],
+ "nl|hippolytushoef": [
+  52.9058,
+  4.9608
+ ],
+ "be|wiekevorst": [
+  51.1099,
+  4.7942
+ ],
+ "be|kortekeerstraat": [
+  50.7997,
+  3.1895
+ ],
+ "de|hohen neuendorf": [
+  52.6733,
+  13.2807
+ ],
+ "de|kitzingen": [
+  49.7474,
+  10.1538
+ ],
+ "de|arnstein": [
+  49.9942,
+  9.9457
+ ],
+ "de|schenklengsfeld": [
+  50.8277,
+  9.824
+ ],
+ "de|horstmar": [
+  52.1,
+  7.2992
+ ],
+ "nl|kring van dorth": [
+  52.2285,
+  6.2877
+ ],
+ "nl|hilvarenbeek": [
+  51.487,
+  5.147
+ ],
+ "nl|rheden": [
+  52.0314,
+  6.0605
+ ],
+ "be|pelt": [
+  51.2198,
+  5.4299
+ ],
+ "be|lokeren": [
+  51.1484,
+  3.9442
+ ],
+ "nl|vinkeveen": [
+  52.2153,
+  4.9348
+ ]
+}
