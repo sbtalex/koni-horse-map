@@ -69,6 +69,7 @@ async function notion(p, body, method = 'POST') {
       method,
       headers: { Authorization: 'Bearer ' + TOKEN, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
+      signal: AbortSignal.timeout(30000),
     });
     if (res.status === 429 || res.status >= 500) { await sleep(1000 * (attempt + 1)); continue; }
     const json = await res.json();
@@ -108,9 +109,13 @@ const cache = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, '
 async function geocodeCity(city, cc) {
   const key = (cc || '-') + '|' + city.toLowerCase();
   if (key in cache) return cache[key];
+  console.log('geocoding', city, cc);
   const url = new URL('https://nominatim.openstreetmap.org/search');
   url.search = new URLSearchParams({ q: city, format: 'jsonv2', limit: '1', 'accept-language': 'en', ...(cc ? { countrycodes: cc } : {}) });
-  const res = await fetch(url, { headers: { 'User-Agent': 'koni-horse-map/1.0 (contact: alex.founder.404solution@gmail.com)' } });
+  let res;
+  try {
+    res = await fetch(url, { headers: { 'User-Agent': 'koni-horse-map/1.0 (contact: alex.founder.404solution@gmail.com)' }, signal: AbortSignal.timeout(20000) });
+  } catch (e) { console.warn('Nominatim timeout', city); await sleep(1100); return null; }
   await sleep(1100); // Nominatim: max 1 request per second
   if (!res.ok) { console.warn('Nominatim', res.status, city); return null; } // not cached, retried next run
   const [hit] = await res.json();
@@ -121,8 +126,10 @@ async function geocodeCity(city, cc) {
 const team = [];
 const stats = { total: 0, city: 0, country: 0, none: 0 };
 let cursor;
+console.log('Reading Notion database…');
 do {
   const page = await notion(`databases/${DB}/query`, { page_size: 100, start_cursor: cursor });
+  console.log(`page of ${page.results.length} horses`);
   for (const pg of page.results) {
     if (pg.archived || pg.in_trash) continue;
     const p = pg.properties;
@@ -133,6 +140,7 @@ do {
     if (city) ll = await geocodeCity(city, cc);
     if (!ll && cc && CENTER[cc]) { ll = CENTER[cc].slice(0, 2); approx = true; }
     stats.total++;
+    if (stats.total % 100 === 0) console.log(`${stats.total} horses read, ${Object.keys(cache).length} places in cache`);
     stats[ll ? (approx ? 'country' : 'city') : 'none']++;
     const status = text(p[PROPS.status]);
     const h = {
