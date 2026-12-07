@@ -19,7 +19,7 @@ jobs:
       - name: Build horses.json from Notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          HORSES_DB_ID: ${{ secrets.HORSES_DB_ID }}
+          HORSES_DB_ID: 1fbdd1fd158d807d8c55dbb2052a9896   # Notion "База коней"
         run: node scripts/build-data.mjs --out .
       - name: Commit if changed
         run: |
