@@ -34,6 +34,7 @@ const PROPS = {
   city: process.env.P_CITY || 'City',
   sex: process.env.P_SEX || 'Sex',
   age: process.env.P_AGE || 'Age',
+  price: process.env.P_PRICE || 'Sell price',
   status: process.env.P_STATUS || 'Status',
   photos: process.env.P_PHOTOS || 'Photos',
 };
@@ -152,6 +153,7 @@ do {
       approx,
       sex: text(p[PROPS.sex]),
       age: text(p[PROPS.age]),
+      price: Number(text(p[PROPS.price])) || null,
       photo: photo(p[PROPS.photos]),
     };
     team.push({ ...h, status, url: pg.url });
