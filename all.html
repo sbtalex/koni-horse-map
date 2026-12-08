@@ -22,6 +22,9 @@
   input { width:200px; }
   button { cursor:pointer; }
   button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px 16px; width:100%; align-items:center; font-size:13px; color:var(--muted); }
+  .filters input { width:90px; padding:5px 8px; font-size:13px; }
+  .filters button { padding:5px 10px; font-size:13px; }
   aside { overflow:auto; background:#fff; border-right:1px solid var(--line); }
   aside .note { padding:12px 14px; color:var(--muted); font-size:13px; border-bottom:1px solid var(--line); }
   #map { min-height:300px; }
@@ -67,6 +70,11 @@
       <button class="primary" type="submit">Search</button>
       <button type="button" id="clear">Show all</button>
     </form>
+    <div class="filters" id="filters">
+      <label>Price, € <input type="number" id="pmin" placeholder="from" min="0" step="1000"> – <input type="number" id="pmax" placeholder="to" min="0" step="1000"></label>
+      <label>Born <input type="number" id="ymin" placeholder="from" min="1990" max="2030"> – <input type="number" id="ymax" placeholder="to" min="1990" max="2030"></label>
+      <button type="button" id="reset">Reset filters</button>
+    </div>
   </header>
   <aside id="side"><div class="note" id="note">Loading…</div><div id="list"></div></aside>
   <div id="map"></div>
@@ -141,11 +149,31 @@
     }).join('');
     if (counts['On sale']) sel.value = 'On sale';
     sel.onchange = applyFilter;
+    ['pmin', 'pmax', 'ymin', 'ymax'].forEach(function (id) {
+      var t; document.getElementById(id).oninput = function () { clearTimeout(t); t = setTimeout(applyFilter, 400); };
+    });
+    document.getElementById('reset').onclick = function () {
+      ['pmin', 'pmax', 'ymin', 'ymax'].forEach(function (id) { document.getElementById(id).value = ''; });
+      applyFilter();
+    };
   }
+
+  function num(id) { var v = document.getElementById(id).value; return v === '' ? null : Number(v); }
 
   function applyFilter() {
     var st = document.getElementById('status').value;
-    var list = all.filter(function (h) { return !st || (h.status || 'No status') === st; });
+    var pmin = num('pmin'), pmax = num('pmax'), ymin = num('ymin'), ymax = num('ymax');
+    var list = all.filter(function (h) {
+      if (st && (h.status || 'No status') !== st) return false;
+      if ((pmin != null || pmax != null) && !h.price) return false;
+      if (pmin != null && h.price < pmin) return false;
+      if (pmax != null && h.price > pmax) return false;
+      var y = parseInt(h.age, 10);
+      if ((ymin != null || ymax != null) && !y) return false;
+      if (ymin != null && y < ymin) return false;
+      if (ymax != null && y > ymax) return false;
+      return true;
+    });
     horses = list.filter(function (h) { return h.lat != null; });
     var missing = list.length - horses.length;
     document.getElementById('count').textContent = horses.length + ' on the map' + (missing ? ' · ' + missing + ' without location' : '');
@@ -177,6 +205,7 @@
     r.push('<div>' + place(h) + '</div>');
     if (h.sex) r.push('<div>' + esc(h.sex) + '</div>');
     if (h.age) r.push('<div>' + esc(h.age) + '</div>');
+    if (h.price) r.push('<div>€ ' + h.price.toLocaleString('en-US') + '</div>');
     if (TEAM && h.status) r.push('<div><i>' + esc(h.status) + '</i></div>');
     if (TEAM && h.url) r.push('<div><a href="' + esc(h.url) + '" target="_blank" rel="noopener">Open in Notion</a></div>');
     return '<div class="card">' + r.join('') + '</div>';
@@ -207,7 +236,7 @@
       d.className = 'item';
       d.innerHTML = (h.photo ? '<img src="' + esc(thumb(h.photo)) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
         '<div><div class="t">ID ' + esc(h.id) + '</div><div class="m">' + place(h) + '</div><div class="m">' +
-        esc([h.sex, h.age].filter(Boolean).join(' · ')) + '</div></div>' +
+        esc([h.sex, h.age, h.price ? '€ ' + h.price.toLocaleString('en-US') : ''].filter(Boolean).join(' · ')) + '</div></div>' +
         (from ? '<div class="d">' + Math.round(h.dist) + ' km</div>' : '');
       d.onclick = function () {
         cluster.zoomToShowLayer(h.marker, function () { h.marker.openPopup(); });
