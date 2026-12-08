@@ -99,7 +99,7 @@
   var cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 45 });
   map.addLayer(cluster);
 
-  var all = [], horses = [], groups = [], circle = null, centerMarker = null, lastSearch = null, updatedAt = '';
+  var all = [], horses = [], unlocated = [], groups = [], circle = null, centerMarker = null, lastSearch = null, updatedAt = '';
 
   if (TEAM) unlock().then(load); else load();
 
@@ -175,8 +175,9 @@
       return true;
     });
     horses = list.filter(function (h) { return h.lat != null; });
-    var missing = list.length - horses.length;
-    document.getElementById('count').textContent = horses.length + ' on the map' + (missing ? ' · ' + missing + ' without location' : '');
+    unlocated = list.filter(function (h) { return h.lat == null; });
+    document.getElementById('count').textContent = list.length + ' horses · ' + horses.length + ' on the map' +
+      (unlocated.length ? ', ' + unlocated.length + ' without location (in the list below)' : '');
     cluster.clearLayers();
     draw();
     if (lastSearch) runSearch(lastSearch.q, lastSearch.km); else showAll();
@@ -212,6 +213,7 @@
   }
 
   function place(h) {
+    if (h.lat == null) return 'location not specified';
     return h.approx ? esc(h.country) + ' (city not specified)' : esc([h.country, h.city].filter(Boolean).join(', '));
   }
 
@@ -225,25 +227,26 @@
     if (circle) { map.removeLayer(circle); circle = null; }
     if (centerMarker) { map.removeLayer(centerMarker); centerMarker = null; }
     setNote('Type a city and pick a radius to find horses nearby.' + (updatedAt ? ' Data updated ' + new Date(updatedAt).toLocaleDateString('en-GB') + '.' : ''));
-    renderList(horses.slice());
+    renderList(horses.concat(unlocated));
   }
 
   function renderList(list, from) {
     var el = document.getElementById('list');
     el.innerHTML = '';
-    list.slice(0, 300).forEach(function (h) {
+    list.slice(0, 500).forEach(function (h) {
       var d = document.createElement('div');
       d.className = 'item';
       d.innerHTML = (h.photo ? '<img src="' + esc(thumb(h.photo)) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
         '<div><div class="t">ID ' + esc(h.id) + '</div><div class="m">' + place(h) + '</div><div class="m">' +
         esc([h.sex, h.age, h.price ? '€ ' + h.price.toLocaleString('en-US') : ''].filter(Boolean).join(' · ')) + '</div></div>' +
         (from ? '<div class="d">' + Math.round(h.dist) + ' km</div>' : '');
-      d.onclick = function () {
+      if (h.marker && h.lat != null) d.onclick = function () {
         cluster.zoomToShowLayer(h.marker, function () { h.marker.openPopup(); });
       };
+      else if (TEAM && h.url) d.onclick = function () { window.open(h.url, '_blank', 'noopener'); };
       el.appendChild(d);
     });
-    if (list.length > 300) el.insertAdjacentHTML('beforeend', '<div class="note">…and ' + (list.length - 300) + ' more. Narrow the search.</div>');
+    if (list.length > 500) el.insertAdjacentHTML('beforeend', '<div class="note">…and ' + (list.length - 500) + ' more. Narrow the filters.</div>');
   }
 
   document.getElementById('search').onsubmit = function (e) {
